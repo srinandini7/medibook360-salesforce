@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Doctor_User_Must_Be_Active</fullName>
+    <active>true</active>
+    <description>Prevents mapping a Doctor record to an inactive Salesforce User while allowing unmapping and unrelated administrative edits.</description>
+    <errorConditionFormula>AND(OR(ISNEW(), ISCHANGED(User__c)), NOT(ISBLANK(User__c)), NOT(User__r.IsActive))</errorConditionFormula>
+    <errorDisplayField>User__c</errorDisplayField>
+    <errorMessage>A Doctor can only be mapped to an active Salesforce User. Select an active user or leave the field blank.</errorMessage>
+</ValidationRule>

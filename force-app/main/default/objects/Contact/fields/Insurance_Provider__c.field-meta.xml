@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Insurance_Provider__c</fullName>
+    <label>Insurance Provider</label>
+    <type>Text</type>
+    <length>100</length>
+    <required>false</required>
+    <externalId>false</externalId>
+    <unique>false</unique>
+    <caseSensitive>false</caseSensitive>
+    <description>Health insurance provider name</description>
+</CustomField>
+

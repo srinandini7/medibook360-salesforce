@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns><field>CUST_NAME</field></columns>
+    <columns><field>Doctor__c.Medical_Registration_Number__c</field></columns>
+    <columns><field>Doctor__c.Department__c</field></columns>
+    <columns><field>Doctor__c.Specialisation__c</field></columns>
+    <columns><field>Doctor__c.Active__c</field></columns>
+    <crossFilters>
+        <criteriaItems>
+            <column>Start__c</column>
+            <isUnlocked>false</isUnlocked>
+            <operator>equals</operator>
+            <value>THIS_WEEK</value>
+        </criteriaItems>
+        <operation>without</operation>
+        <primaryTableColumn>CUST_ID</primaryTableColumn>
+        <relatedTable>Appointment__c</relatedTable>
+        <relatedTableJoinColumn>Doctor__c</relatedTableJoinColumn>
+    </crossFilters>
+    <description>Active and inactive doctors with no appointments scheduled during the current week (native cross filter).</description>
+    <format>Tabular</format>
+    <name>R5 - Doctors No Appointments This Week</name>
+    <params><name>co</name><value>1</value></params>
+    <reportType>CustomEntity$Doctor__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>CUST_CREATED_DATE</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

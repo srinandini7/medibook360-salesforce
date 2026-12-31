@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>H1_Reception_Contact_RW</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Share H1 Reception-owned patient Contacts within H1 Reception group.</description>
+        <label>H1 Reception Contact RW</label>
+        <sharedFrom><group>MediBook_H1_Reception</group></sharedFrom>
+        <sharedTo><group>MediBook_H1_Reception</group></sharedTo>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>H2_Reception_Contact_RW</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Share H2 Reception-owned patient Contacts within H2 Reception group.</description>
+        <label>H2 Reception Contact RW</label>
+        <sharedFrom><group>MediBook_H2_Reception</group></sharedFrom>
+        <sharedTo><group>MediBook_H2_Reception</group></sharedTo>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>H3_Reception_Contact_RW</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Share H3 Reception-owned patient Contacts within H3 Reception group.</description>
+        <label>H3 Reception Contact RW</label>
+        <sharedFrom><group>MediBook_H3_Reception</group></sharedFrom>
+        <sharedTo><group>MediBook_H3_Reception</group></sharedTo>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>H1_Billing_Contact_R</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Grant H1 Billing read-only access to H1 Reception-owned patient Contacts.</description>
+        <label>H1 Billing Contact R</label>
+        <sharedFrom><group>MediBook_H1_Reception</group></sharedFrom>
+        <sharedTo><group>MediBook_H1_Billing</group></sharedTo>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>H2_Billing_Contact_R</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Grant H2 Billing read-only access to H2 Reception-owned patient Contacts.</description>
+        <label>H2 Billing Contact R</label>
+        <sharedFrom><group>MediBook_H2_Reception</group></sharedFrom>
+        <sharedTo><group>MediBook_H2_Billing</group></sharedTo>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>H3_Billing_Contact_R</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Grant H3 Billing read-only access to H3 Reception-owned patient Contacts.</description>
+        <label>H3 Billing Contact R</label>
+        <sharedFrom><group>MediBook_H3_Reception</group></sharedFrom>
+        <sharedTo><group>MediBook_H3_Billing</group></sharedTo>
+    </sharingOwnerRules>
+</SharingRules>

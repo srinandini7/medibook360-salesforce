@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Due_Date</fullName>
+    <active>true</active>
+    <description>Ensures valid invoice dates.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Invoice_Date__c)), NOT(ISBLANK(Due_Date__c)), Due_Date__c &lt; Invoice_Date__c)</errorConditionFormula>
+    <errorMessage>Due date cannot be earlier than invoice date.</errorMessage>
+</ValidationRule>

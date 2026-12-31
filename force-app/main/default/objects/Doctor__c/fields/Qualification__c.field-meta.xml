@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Qualification__c</fullName>
+    <label>Qualification</label>
+    <type>Text</type>
+    <length>120</length>
+    <required>false</required>
+    <externalId>false</externalId>
+    <unique>false</unique>
+    <caseSensitive>false</caseSensitive>
+    <description>Medical degrees and qualifications</description>
+</CustomField>
+

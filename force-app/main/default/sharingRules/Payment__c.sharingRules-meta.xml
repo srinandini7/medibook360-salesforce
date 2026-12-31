@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>H1_Billing_Payment_RW</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Share H1 Billing-owned payments within H1 Billing group.</description>
+        <label>H1 Billing Payment RW</label>
+        <sharedFrom><group>MediBook_H1_Billing</group></sharedFrom>
+        <sharedTo><group>MediBook_H1_Billing</group></sharedTo>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>H2_Billing_Payment_RW</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Share H2 Billing-owned payments within H2 Billing group.</description>
+        <label>H2 Billing Payment RW</label>
+        <sharedFrom><group>MediBook_H2_Billing</group></sharedFrom>
+        <sharedTo><group>MediBook_H2_Billing</group></sharedTo>
+    </sharingOwnerRules>
+    <sharingOwnerRules>
+        <fullName>H3_Billing_Payment_RW</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Share H3 Billing-owned payments within H3 Billing group.</description>
+        <label>H3 Billing Payment RW</label>
+        <sharedFrom><group>MediBook_H3_Billing</group></sharedFrom>
+        <sharedTo><group>MediBook_H3_Billing</group></sharedTo>
+    </sharingOwnerRules>
+</SharingRules>

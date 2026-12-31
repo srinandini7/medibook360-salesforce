@@ -1,0 +1,85 @@
+<template>
+    <section class="picker-card slds-card slds-p-around_medium" aria-label="Appointment Slot Picker">
+        <header class="picker-header slds-m-bottom_medium">
+            <h2 class="slds-text-heading_small picker-title">Available Appointment Slots</h2>
+            <p class="slds-text-body_small slds-text-color_weak">
+                Type: {effectiveAppointmentType}
+                <template lwc:if={isReadOnly}> · Read-only view</template>
+            </p>
+        </header>
+
+        <template lwc:if={hasInvalidInput}>
+            <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+                <span>Please provide a valid Doctor Id to load available appointment slots.</span>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <nav class="date-nav slds-m-bottom_medium" aria-label="Date navigation">
+                <lightning-button-icon
+                    icon-name="utility:chevronleft"
+                    alternative-text="Previous day"
+                    title="Previous day"
+                    disabled={isPrevDisabled}
+                    onclick={handlePrevDay}>
+                </lightning-button-icon>
+                <span class="date-label" role="status" aria-live="polite">{formattedDate}</span>
+                <lightning-button-icon
+                    icon-name="utility:chevronright"
+                    alternative-text="Next day"
+                    title="Next day"
+                    disabled={isNextDisabled}
+                    onclick={handleNextDay}>
+                </lightning-button-icon>
+            </nav>
+
+            <div class="period-filters slds-m-bottom_medium" role="group" aria-label="Filter slots by time of day">
+                <button type="button" class={morningClass} data-period="Morning" aria-pressed={morningPressed} onclick={handlePeriodFilter}>Morning</button>
+                <button type="button" class={afternoonClass} data-period="Afternoon" aria-pressed={afternoonPressed} onclick={handlePeriodFilter}>Afternoon</button>
+                <button type="button" class={eveningClass} data-period="Evening" aria-pressed={eveningPressed} onclick={handlePeriodFilter}>Evening</button>
+            </div>
+
+            <template lwc:if={isLoading}>
+                <div class="spinner-wrap" role="status" aria-label="Loading available slots">
+                    <lightning-spinner alternative-text="Loading slots" size="small"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:if={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                    <span>{errorMessage}</span>
+                </div>
+            </template>
+
+            <template lwc:if={showEmptyState}>
+                <div class="empty-state" role="status">
+                    <p>{emptyMessage}</p>
+                </div>
+            </template>
+
+            <template lwc:if={filteredSlots.length}>
+                <div class="slot-grid" role="group" aria-label="Available slots">
+                    <template for:each={filteredSlots} for:item="slot">
+                        <button
+                            key={slot.slotStart}
+                            type="button"
+                            class={slot.cssClass}
+                            data-slot-start={slot.slotStart}
+                            disabled={isReadOnly}
+                            aria-pressed={slot.ariaPressed}
+                            onclick={handleSlotClick}>
+                            <span class="slot-time">{slot.label}</span>
+                            <span class="slot-period">{slot.period}</span>
+                        </button>
+                    </template>
+                </div>
+            </template>
+
+            <template lwc:if={selectedSlotStart}>
+                <div class="selected-banner slds-m-top_medium" role="status" aria-live="polite">
+                    <strong>Selected Slot:</strong> {formattedSelectedSlot}
+                </div>
+            </template>
+        </template>
+    </section>
+</template>

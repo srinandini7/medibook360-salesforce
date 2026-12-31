@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Doctor__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Doctors with or without related Appointments.</description>
+    <join>
+        <outerJoin>true</outerJoin>
+        <relationship>Appointments__r</relationship>
+    </join>
+    <label>Doctors with or without Appointments</label>
+    <sections>
+        <columns><checkedByDefault>true</checkedByDefault><field>Name</field><table>Doctor__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Medical_Registration_Number__c</field><table>Doctor__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Department__c</field><table>Doctor__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Specialisation__c</field><table>Doctor__c</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Active__c</field><table>Doctor__c</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Consultation_Fee__c</field><table>Doctor__c</table></columns>
+        <masterLabel>Doctors</masterLabel>
+    </sections>
+    <sections>
+        <columns><checkedByDefault>true</checkedByDefault><field>Name</field><table>Doctor__c.Appointments__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Start__c</field><table>Doctor__c.Appointments__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>End__c</field><table>Doctor__c.Appointments__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Status__c</field><table>Doctor__c.Appointments__r</table></columns>
+        <columns><checkedByDefault>true</checkedByDefault><field>Type__c</field><table>Doctor__c.Appointments__r</table></columns>
+        <columns><checkedByDefault>false</checkedByDefault><field>Hospital_Name__c</field><table>Doctor__c.Appointments__r</table></columns>
+        <masterLabel>Appointments</masterLabel>
+    </sections>
+</ReportType>

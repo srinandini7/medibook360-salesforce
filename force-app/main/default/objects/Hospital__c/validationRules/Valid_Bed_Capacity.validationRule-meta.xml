@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Bed_Capacity</fullName>
+    <active>true</active>
+    <description>Prevents negative bed capacity.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Bed_Capacity__c)), Bed_Capacity__c &lt; 0)</errorConditionFormula>
+    <errorMessage>Bed capacity cannot be negative.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,10 @@
+# MediBook 360 — Phase 5 Acceptance Criteria Traceability
+
+| Story | Skillwallet Requirement | Target Phase | Live Org Readiness |
+| :--- | :--- | :---: | :--- |
+| **US-01** | `LabResultResource` (`@RestResource /services/apexrest/lab-results/`, `@HttpPost`, up to 200 results, 1 SOQL + 1 DML, HTTP 200/207/400, update `Lab_Order__c` to `Result Ready`) | **5.3** | Ready (`External_Lab_Reference__c`, `Result_Value__c`, `Reference_Range__c`, `Result_Received_At__c`, `Status__c='Result Ready'` all exist). |
+| **US-02** | `TestDataFactory`, tests for slot engine, trigger handler, PIN-code job (`HttpCalloutMock`), REST resource (`RestContext`), LWC controller, bulk 200, `System.runAs()` Platform doctor, `Assert.areEqual`, >=85% overall / >=75% per class | **5.1 & 5.4** | Ready (`Salesforce Platform` has 6 free licenses; `TestDataFactory` built in **5.1**). |
+| **US-03** | Trainer bug pack deployment, debug logs / Flow debug, 2 defects RCA + simplified save order documentation | **5.8** | **Blocked on external input:** trainer bug pack Git repo URL not provided yet. |
+| **US-04** | `slotPicker` LWC (`lightning__FlowScreen`, `@api doctorId`, `@api appointmentType`, `@api mode`, `@api selectedSlotStart`, `FlowAttributeChangeEvent`, `validate()`, 30-day limit, `@wire SlotService.getAvailableSlots`, Morning/Afternoon/Evening, exact empty text) | **5.2 & 5.5** | Ready (`Doctor_Schedule__c` has 80 records with `Day_of_Week__c`, `Start_Time__c`, `End_Time__c`, `Break_Start__c`, `Break_End__c`). |
+| **US-05** | 3 Custom Report Types, folder `MediBook Operations`, 6 Operational Reports (R1–R6), view-only share to Hospital Admins, R4 Monday 9:00 AM email to Billing Officer | **5.6** | Ready (`R4` recipient user must be confirmed before scheduling email). |
+| **US-06** | `MediBook Operations Command Centre` dynamic dashboard (>=6 components, Hospital & Dept filters, thresholds, KPIs→Trends→Detail, 2-user visibility check) | **5.7** | Ready (Developer Edition allows limited dynamic dashboards — verify count in 5.7). |

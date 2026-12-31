@@ -1,0 +1,6 @@
+﻿CSV_Column,Salesforce_Field,External_ID_Match
+Test_Code__c,Test_Code__c,Yes (Upsert Key)
+Name,Name,No
+Price__c,Price__c,No
+Sample_Type__c,Sample_Type__c,No
+Expected_Turnaround_Hours__c,Expected_Turnaround_Hours__c,No

@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Medical_Reg_Number</fullName>
+    <active>true</active>
+    <description>Ensures every doctor has a registration identifier for schedule upsert.</description>
+    <errorConditionFormula>ISBLANK(Medical_Registration_Number__c)</errorConditionFormula>
+    <errorMessage>Medical Registration Number is required.</errorMessage>
+</ValidationRule>

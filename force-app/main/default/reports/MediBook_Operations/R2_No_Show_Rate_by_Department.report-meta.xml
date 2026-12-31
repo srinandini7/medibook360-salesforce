@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns><field>CUST_NAME</field></columns>
+    <columns><field>Appointment__c.Doctor__c</field></columns>
+    <columns><field>Appointment__c.Start__c</field></columns>
+    <description>No-show appointments relative to non-cancelled appointments grouped by Department. Rate = No-show / Eligible (excl. Cancelled).</description>
+    <filter>
+        <criteriaItems>
+            <column>Appointment__c.Status__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>notEqual</operator>
+            <value>Cancelled</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown><dateGranularity>Day</dateGranularity><field>Appointment__c.Department__c</field><sortOrder>Asc</sortOrder></groupingsDown>
+    <groupingsDown><dateGranularity>Day</dateGranularity><field>Appointment__c.Status__c</field><sortOrder>Asc</sortOrder></groupingsDown>
+    <name>R2 - No-Show Rate by Department</name>
+    <params><name>co</name><value>1</value></params>
+    <reportType>CustomEntity$Appointment__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Appointment__c.Start__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

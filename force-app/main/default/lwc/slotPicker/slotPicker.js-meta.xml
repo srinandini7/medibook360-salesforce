@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Appointment Slot Picker</masterLabel>
+    <description>Flow-integrated and read-only Doctor Record Page appointment slot picker backed by SlotService.getAvailableSlots.</description>
+    <targets>
+        <target>lightning__FlowScreen</target>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="doctorId" type="String" label="Doctor Id" role="inputOnly" description="Id of the Doctor__c record." />
+            <property name="appointmentType" type="String" label="Appointment Type" role="inputOnly" description="New, Follow-up, or Teleconsultation." />
+            <property name="mode" type="String" label="Mode" role="inputOnly" default="flow" description="Use 'flow' for booking or 'readonly' for viewing." />
+            <property name="selectedSlotStart" type="DateTime" label="Selected Slot Start" role="outputOnly" description="ISO DateTime of the selected appointment slot." />
+        </targetConfig>
+        <targetConfig targets="lightning__RecordPage">
+            <objects>
+                <object>Doctor__c</object>
+            </objects>
+            <property name="mode" type="String" label="Mode" default="readonly" description="Use 'readonly' on Doctor record pages." />
+            <property name="appointmentType" type="String" label="Appointment Type" default="New" description="Default appointment type for availability preview." />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

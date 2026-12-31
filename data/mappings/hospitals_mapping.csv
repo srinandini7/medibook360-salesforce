@@ -1,0 +1,6 @@
+﻿CSV_Column,Salesforce_Field,External_ID_Match
+Hospital_Code__c,Hospital_Code__c,Yes (Upsert Key)
+Name,Name,No
+Country__c,Country__c,No
+State__c,State__c,No
+Phone__c,Phone__c,No

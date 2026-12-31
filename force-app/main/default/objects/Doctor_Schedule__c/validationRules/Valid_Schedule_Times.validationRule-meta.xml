@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Schedule_Times</fullName>
+    <active>true</active>
+    <description>Ensures valid schedule time window.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Start_Time__c)), NOT(ISBLANK(End_Time__c)), End_Time__c &lt;= Start_Time__c)</errorConditionFormula>
+    <errorMessage>End time must be after start time.</errorMessage>
+</ValidationRule>
